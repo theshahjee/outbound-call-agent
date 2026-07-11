@@ -1,0 +1,18 @@
+[project]
+name = "outbound-call-agent"
+version = "1.0.0"
+description = "AI-powered outbound voice-calling backend that qualifies leads over the phone and captures structured results."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Abdullah Mughees" },
+]
+keywords = ["fastapi", "voice-agent", "twilio", "vapi", "llm", "openai", "celery", "python"]
+
+[project.urls]
+Homepage = "https://abdullah-mughees.vercel.app"
+Repository = "https://github.com/theshahjee"
+
+[tool.setuptools]
+packages = ["outbound_call_agent"]

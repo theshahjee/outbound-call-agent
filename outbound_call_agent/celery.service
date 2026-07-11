@@ -1,0 +1,29 @@
+[Unit]
+Description=Celery Worker Service for Outbound Call Agent
+After=network.target redis-server.service
+Wants=redis-server.service
+
+[Service]
+Type=forking
+User=ubuntu
+Group=ubuntu
+# Update these paths to match your deployment layout.
+WorkingDirectory=/opt/outbound_call_agent_backend/outbound_call_agent
+Environment="PATH=/opt/outbound_call_agent_backend/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Start Celery worker with beat
+ExecStart=/opt/outbound_call_agent_backend/.venv/bin/celery -A app.jobs.celery worker --beat --loglevel=info --logfile=/var/log/celery/celery.log --pidfile=/var/run/celery/celery.pid --detach
+
+# Stop command
+ExecStop=/bin/kill -TERM $MAINPID
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

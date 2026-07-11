@@ -1,0 +1,106 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    container_name: call_agent_postgres
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-callagent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: ${POSTGRES_DB:-call_agent}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-callagent} -d ${POSTGRES_DB:-call_agent}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - call_agent_network
+
+  # FastAPI Application
+  app:
+    container_name: call_agent_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8010}:8010"
+    environment:
+      # Database
+      POSTGRES_USER: ${POSTGRES_USER:-callagent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: ${POSTGRES_DB:-call_agent}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+
+      # Twilio
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+      PHONE_NUMBER_FROM: ${PHONE_NUMBER_FROM}
+
+      # OpenAI
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      TEMPERATURE: ${TEMPERATURE:-0.8}
+      VOICE: ${VOICE:-ballad}
+
+      # Voice provider selection: openai | polly | elevenlabs
+      VOICE_PROVIDER: ${VOICE_PROVIDER:-polly}
+
+      # App Settings
+      PYTHONUNBUFFERED: 1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./outbound_call_agent/transcripts:/app/outbound_call_agent/transcripts
+      - app_logs:/app/logs
+    networks:
+      - call_agent_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Redis (Celery broker/backend and optional caching)
+  redis:
+    container_name: call_agent_redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - call_agent_network
+    command: redis-server --appendonly yes
+
+# Named volumes for data persistence
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  app_logs:
+    driver: local
+
+# Network configuration
+networks:
+  call_agent_network:
+    driver: bridge
+    name: call_agent_network

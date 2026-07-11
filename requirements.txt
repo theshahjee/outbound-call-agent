@@ -1,0 +1,32 @@
+# Core Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database
+sqlalchemy[asyncio]
+asyncpg
+psycopg2-binary
+alembic
+greenlet
+# Environment & Configuration
+python-dotenv
+# HTTP Client
+aiohttp
+# Data Validation
+pydantic
+email-validator
+# External Services
+twilio
+websocket-client
+boto3
+elevenlabs
+# Data Processing
+numpy
+
+# Utilities
+python-dateutil
+
+# Task Queue
+celery
+redis
