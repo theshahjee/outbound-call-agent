@@ -16,3 +16,9 @@ Repository = "https://github.com/theshahjee"
 
 [tool.setuptools]
 packages = ["outbound_call_agent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["outbound_call_agent"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
