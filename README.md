@@ -13,6 +13,7 @@ providers (Amazon Polly, ElevenLabs, or OpenAI voices).
 > are all driven from configuration and can be adapted to any outbound
 > qualification use case.
 
+[![CI](https://github.com/theshahjee/outbound-call-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/theshahjee/outbound-call-agent/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)
@@ -61,30 +62,31 @@ providers (Amazon Polly, ElevenLabs, or OpenAI voices).
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    client[REST client] -->|POST /calls/start| api[FastAPI app]
+    client -->|POST /vapi/start-call| api
+    beat[Celery beat, every 60s] --> worker[Celery worker: start_outbound_calls]
+    worker -->|read pending contacts| pg[(PostgreSQL)]
+    worker -->|create call| twilio[Twilio]
+    api -->|create call| twilio
+    api -->|create call| vapi[Vapi]
+    twilio -->|call audio over WebSocket /calls/media-stream| api
+    api <-->|audio, text and tool calls| openai[OpenAI Realtime]
+    api -->|text to speech| tts[Polly / ElevenLabs]
+    vapi -->|tool calls and events: /vapi/function-call, /vapi/webhook| api
+    twilio -->|status and recording callbacks| api
+    api -->|leads and call status| pg
+    api -->|recordings and transcripts| s3[(AWS S3)]
 ```
-                       ┌──────────────────────────────┐
-                       │        FastAPI service        │
-                       │                               │
-   Twilio / Vapi  ───► │  /calls   /vapi   /contacts   │ ◄─── REST clients
-   (phone network)     │  /leads   /recordings /health │
-                       └───────────────┬───────────────┘
-                                       │
-          ┌────────────────────────────┼────────────────────────────┐
-          │                            │                             │
-   ┌──────▼──────┐            ┌────────▼────────┐            ┌───────▼───────┐
-   │  PostgreSQL │            │  OpenAI Realtime │            │    AWS S3     │
-   │ leads /     │            │  (conversation + │            │  recordings + │
-   │ contacts    │            │  transcription)  │            │  transcripts  │
-   └─────────────┘            └────────┬─────────┘            └───────────────┘
-                                       │ text out
-                          ┌────────────▼─────────────┐
-                          │   Voice provider (TTS)    │
-                          │  Polly | ElevenLabs |     │
-                          │  OpenAI  → μ-law → Twilio │
-                          └───────────────────────────┘
 
-   Celery beat ──► every 60s: pick up pending contacts ──► place outbound call
-```
+A call starts in one of two ways. The Celery worker picks one pending contact
+from Postgres every 60 seconds and asks Twilio to dial it. A client can also
+start a call directly through the API, with Twilio or with Vapi.
+
+When the LLM gets an answer from the caller it calls a tool such as
+`save_eligibility`. The app writes that answer to the `leads` table and
+recalculates the lead's eligibility on the spot.
 
 **Twilio path:** Twilio streams call audio to the app over a WebSocket. Inbound
 audio is transcribed by the OpenAI Realtime API; the model's text responses are
@@ -199,6 +201,22 @@ celery -A app.jobs.celery worker --beat --loglevel=info --pool=solo
 > **Screenshots / demo:** the service is a backend API — the quickest visual tour
 > is the auto-generated Swagger UI at `/docs`. _(Placeholder: add a screenshot of
 > the docs page or a short call-flow recording here.)_
+
+---
+
+## Running tests
+
+The tests need Python 3.12 and no running services. Postgres is replaced with
+SQLite, and Twilio, Vapi and S3 are replaced with fakes, so nothing calls the
+network.
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+ruff check .
+```
+
+CI runs the same two commands on every push and pull request.
 
 ---
 
