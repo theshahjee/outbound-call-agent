@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes import health, contacts, calls, leads, recordings, vapi
 from app.database.models.base import Base, engine
-from app.database.models import Lead  # Import to register with Base
+from app.database.models import Lead  # noqa: F401  (registers the model with Base)
 
 # Configure logging
 logging.basicConfig(

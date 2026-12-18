@@ -2,15 +2,14 @@
 Vapi API routes for call management and function calling webhooks
 Handles Vapi phone calls, webhooks, and function execution
 """
-from fastapi import APIRouter, HTTPException, Depends, Request, Body
+from fastapi import APIRouter, HTTPException, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.services.vapi_service import vapi_service
 from app.services.lead_service import LeadService
 from app.database.models.base import get_db
 from app.constants.vapi_functions import VAPI_FUNCTIONS
-from app.core.vapi_config import VAPI_SYSTEM_PROMPT, get_vapi_assistant_config
+from app.core.vapi_config import VAPI_SYSTEM_PROMPT
 from app.core.prompt import build_customer_prompt
-from typing import Dict, Any
 import logging
 import json
 
@@ -150,7 +149,7 @@ async def handle_function_call(
     try:
         # Parse the incoming webhook payload
         payload = await request.json()
-        logger.info(f"📥 Received Vapi function call webhook")
+        logger.info("📥 Received Vapi function call webhook")
         logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
 
         # Extract function call details

@@ -5,8 +5,7 @@ Provides comprehensive call tracking information including recordings, transcrip
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, desc
-from typing import List, Optional
-from datetime import datetime
+from typing import Optional
 from app.database.models.base import get_db
 from app.database.models.leads import Lead
 from app.database.models.contacts import Contact
@@ -35,7 +34,6 @@ async def get_all_recordings(
     """
     try:
         # Build query with left join to contacts
-        from sqlalchemy.orm import aliased
         query = select(Lead, Contact).outerjoin(
             Contact, Lead.phone == Contact.phone_number
         ).order_by(desc(Lead.created_at))

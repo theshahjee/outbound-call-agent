@@ -120,7 +120,7 @@ else:
 
 # Validate Vapi credentials
 if VAPI_API_KEY:
-    print(f"✅ Vapi API Key configured")
+    print("✅ Vapi API Key configured")
     print(f"   Assistant ID: {VAPI_ASSISTANT_ID}")
     print(f"   Org ID: {VAPI_ORG_ID}")
 else:

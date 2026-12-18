@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select, update, func
 
 from app.database.models.leads import Lead
-from app.database.schemas.leads import LeadCreate, LeadRead
+from app.database.schemas.leads import LeadCreate
 
 
 async def create_lead(db: Session, lead_data: LeadCreate) -> Lead:

@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select, update, func
 
 from app.database.models.contacts import Contact
-from app.database.schemas.contacts import ContactCreate, ContactRead
+from app.database.schemas.contacts import ContactCreate
 
 
 async def create_contact(db: Session, contact_data: ContactCreate) -> Contact:

@@ -4,7 +4,6 @@ app/utils/transcript_logger.py
 import json
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 import tempfile
 import os
 
@@ -151,7 +150,7 @@ Total Exchanges: {len([e for e in self.transcript if e['speaker'] in ['USER', 'A
         with open(self.json_filename, 'w', encoding='utf-8') as f:
             json.dump(json_data, f, indent=2, ensure_ascii=False)
 
-        print(f"📄 Transcript saved locally:")
+        print("📄 Transcript saved locally:")
         print(f"   Text: {self.filename}")
         print(f"   JSON: {self.json_filename}")
 
@@ -172,7 +171,7 @@ Total Exchanges: {len([e for e in self.transcript if e['speaker'] in ['USER', 'A
             )
 
             if txt_success:
-                print(f"☁️ Transcript uploaded to S3 successfully")
+                print("☁️ Transcript uploaded to S3 successfully")
 
                 # Save transcript URL to database if session provided
                 if db_session:
@@ -207,11 +206,11 @@ Total Exchanges: {len([e for e in self.transcript if e['speaker'] in ['USER', 'A
                             # If no loop, run it
                             asyncio.run(update_transcript())
 
-                        print(f"✅ Transcript URL saved to database")
+                        print("✅ Transcript URL saved to database")
                     except Exception as db_error:
                         print(f"⚠️ Error saving transcript to database: {db_error}")
             else:
-                print(f"⚠️ Failed to upload transcript to S3")
+                print("⚠️ Failed to upload transcript to S3")
 
         except Exception as e:
             print(f"⚠️ Error uploading to S3: {e}")
@@ -222,6 +221,6 @@ Total Exchanges: {len([e for e in self.transcript if e['speaker'] in ['USER', 'A
                     os.unlink(self.filename)
                 if os.path.exists(self.json_filename):
                     os.unlink(self.json_filename)
-                print(f"🧹 Temporary files cleaned up")
+                print("🧹 Temporary files cleaned up")
             except Exception as cleanup_error:
                 print(f"⚠️ Error cleaning up temp files: {cleanup_error}")

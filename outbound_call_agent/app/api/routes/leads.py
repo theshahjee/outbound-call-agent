@@ -19,7 +19,7 @@ async def get_all_leads(
     """Get all leads with optional filtering."""
     try:
         print(f"\n{'='*80}")
-        print(f"📋 GET ALL LEADS REQUEST")
+        print("📋 GET ALL LEADS REQUEST")
         print(f"{'='*80}")
         print(f"   Limit: {limit}")
         print(f"   Outcome filter: {outcome if outcome else 'None'}")

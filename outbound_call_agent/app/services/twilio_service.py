@@ -11,7 +11,6 @@ from app.core.config import (
 from app.core.call_state import save_call_sid, get_call_sid, clear_call_sid
 import asyncio
 import logging
-from typing import Optional, Dict
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -86,7 +85,7 @@ async def make_outbound_call(
     </Connect>
 </Response>"""
 
-    logger.info(f"📞 Initiating outbound call")
+    logger.info("📞 Initiating outbound call")
     logger.info(f"   From: {PHONE_NUMBER_FROM}")
     logger.info(f"   To: {phone_number}")
     logger.info(f"   Webhook: {ws_url}")
@@ -142,12 +141,12 @@ async def make_outbound_call(
 
         save_call_sid(call.sid)
 
-        logger.info(f"✅ Call initiated successfully")
+        logger.info("✅ Call initiated successfully")
         logger.info(f"   SID: {call.sid}")
         logger.info(f"   Status: {call.status}")
         logger.info(f"   Direction: {call.direction}")
 
-        print(f"✅ Call initiated successfully")
+        print("✅ Call initiated successfully")
         print(f"   SID: {call.sid}")
         print(f"   From: {PHONE_NUMBER_FROM}")
         print(f"   To: {phone_number}")
@@ -171,7 +170,7 @@ async def make_outbound_call(
         elif e.code == 21212:
             raise Exception(f"Invalid 'From' phone number: {PHONE_NUMBER_FROM}")
         elif e.code == 21608:
-            raise Exception(f"Twilio account not authorized to call this number")
+            raise Exception("Twilio account not authorized to call this number")
         else:
             raise Exception(f"Twilio error ({e.code}): {e.msg}")
 
@@ -217,7 +216,7 @@ async def end_twilio_call(call_sid: str = None) -> bool:
             lambda: client.calls(call_sid).update(status="completed")
         )
 
-        print(f"✅ Twilio call ended successfully")
+        print("✅ Twilio call ended successfully")
         print(f"   SID: {call.sid}")
         print(f"   Final status: {call.status}")
 
@@ -359,7 +358,7 @@ def make_outbound_call_sync(
     </Connect>
 </Response>"""
 
-    logger.info(f"📞 Initiating outbound call (sync)")
+    logger.info("📞 Initiating outbound call (sync)")
     logger.info(f"   From: {PHONE_NUMBER_FROM}")
     logger.info(f"   To: {phone_number}")
     logger.info(f"   Webhook: {ws_url}")
@@ -411,12 +410,12 @@ def make_outbound_call_sync(
 
         save_call_sid(call.sid)
 
-        logger.info(f"✅ Call initiated successfully (sync)")
+        logger.info("✅ Call initiated successfully (sync)")
         logger.info(f"   SID: {call.sid}")
         logger.info(f"   Status: {call.status}")
         logger.info(f"   Direction: {call.direction}")
 
-        print(f"✅ [SYNC] Call initiated successfully")
+        print("✅ [SYNC] Call initiated successfully")
         print(f"   SID: {call.sid}")
         print(f"   From: {PHONE_NUMBER_FROM}")
         print(f"   To: {phone_number}")
@@ -439,7 +438,7 @@ def make_outbound_call_sync(
         elif e.code == 21212:
             raise Exception(f"Invalid 'From' phone number: {PHONE_NUMBER_FROM}")
         elif e.code == 21608:
-            raise Exception(f"Twilio account not authorized to call this number")
+            raise Exception("Twilio account not authorized to call this number")
         else:
             raise Exception(f"Twilio error ({e.code}): {e.msg}")
 

@@ -7,7 +7,7 @@ import logging
 from typing import Optional, Dict, Any, List
 from app.core.config import VAPI_API_KEY, VAPI_ASSISTANT_ID, VAPI_PHONE_NUMBER_ID, DOMAIN
 from app.core.vapi_config import get_vapi_assistant_config
-from app.constants.vapi_functions import VAPI_FUNCTIONS, get_vapi_server_config
+from app.constants.vapi_functions import get_vapi_server_config
 
 logger = logging.getLogger(__name__)
 
