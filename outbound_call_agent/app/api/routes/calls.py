@@ -1,17 +1,15 @@
 from fastapi import APIRouter, WebSocket, HTTPException, WebSocketDisconnect, Form, Depends
-from sqlalchemy.orm import Session
 from app.services.twilio_service import make_outbound_call
 from app.services.openai_realtime import start_openai_stream
 from app.services.lead_service import LeadService
 from app.services.recording_service import get_recording_service
 from app.core.prompt import build_customer_prompt
-from app.core.call_state import save_call_metadata, get_call_metadata, clear_call_metadata
+from app.core.call_state import save_call_metadata, clear_call_metadata
 from app.database.models.base import get_db, init_db
 from datetime import datetime, timedelta
 import asyncio
 import json
 from sqlalchemy.ext.asyncio import AsyncSession
-from typing import List, Optional
 import traceback
 
 router = APIRouter(prefix="/calls", tags=["Calls"])
@@ -188,7 +186,7 @@ async def media_stream(ws: WebSocket):
                         else:
                             print(f"⏳ Received '{event_type or msg[:30]}', waiting for 'start' event...")
 
-                    except (json.JSONDecodeError, TypeError, KeyError) as e:
+                    except (json.JSONDecodeError, TypeError, KeyError):
                         print(f"⏳ Received non-JSON or invalid message: {msg[:50]}, continuing...")
                         continue
 

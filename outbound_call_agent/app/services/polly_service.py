@@ -118,7 +118,7 @@ class PollyService:
                 )
             except Exception as neural_error:
                 if 'not supported in this region' in str(neural_error) or 'not supported' in str(neural_error).lower():
-                    logger.info(f"Neural engine not available, falling back to standard engine")
+                    logger.info("Neural engine not available, falling back to standard engine")
                     # Fallback to standard engine
                     synth_params['Engine'] = 'standard'
                     response = await loop.run_in_executor(

@@ -12,7 +12,9 @@ import socket
 from requests.exceptions import ConnectionError
 
 # ✅ Convert async URL → sync for Celery
-sync_db_url = SQLALCHEMY_DATABASE_URI.replace("+asyncpg", "")
+# Name psycopg2 explicitly: SQLAlchemy 2.1 defaults bare "postgresql://" to psycopg 3,
+# which is not in requirements.txt.
+sync_db_url = SQLALCHEMY_DATABASE_URI.replace("+asyncpg", "+psycopg2")
 engine = create_engine(sync_db_url, echo=True, future=True)
 SessionLocal = sessionmaker(bind=engine)
 

@@ -2,9 +2,7 @@
 app/services/recording_service.py
 Service for downloading Twilio call recordings and uploading to S3
 """
-import asyncio
 import logging
-from pathlib import Path
 from typing import Optional
 import aiohttp
 import tempfile
@@ -49,7 +47,7 @@ class RecordingService:
             )
 
             logger.info(f"Downloading recording {recording_sid} in {format} format")
-            print(f"📼 Downloading recording from Twilio...")
+            print("📼 Downloading recording from Twilio...")
 
             # Download with authentication
             auth = aiohttp.BasicAuth(self.twilio_account_sid, self.twilio_auth_token)
@@ -71,7 +69,7 @@ class RecordingService:
                         temp_file.write(content)
                         temp_file.close()
 
-                        logger.info(f"Recording downloaded to temporary file")
+                        logger.info("Recording downloaded to temporary file")
                         print(f"✅ Recording downloaded ({len(content)} bytes)")
 
                         # Upload to S3 with the correct S3 key
@@ -87,12 +85,12 @@ class RecordingService:
                         os.unlink(temp_file.name)
 
                         if success:
-                            logger.info(f"Recording uploaded to S3 successfully")
-                            print(f"☁️ Recording uploaded to S3")
+                            logger.info("Recording uploaded to S3 successfully")
+                            print("☁️ Recording uploaded to S3")
                             return True
                         else:
-                            logger.error(f"Failed to upload recording to S3")
-                            print(f"❌ Failed to upload recording to S3")
+                            logger.error("Failed to upload recording to S3")
+                            print("❌ Failed to upload recording to S3")
                             return False
                     else:
                         logger.error(f"Failed to download recording: HTTP {response.status}")

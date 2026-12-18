@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Body, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models.contacts import Contact
 from app.database.schemas.contacts import ContactCreate, ContactRead, ContactUpdate
 from app.database.crud import contacts as crud_contacts
 from app.database.models.base import get_db

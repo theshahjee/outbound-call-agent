@@ -20,7 +20,7 @@ class LeadService:
         """Create a new lead record with error handling"""
         try:
             print(f"\n{'='*80}")
-            print(f"🆕 CREATING NEW LEAD")
+            print("🆕 CREATING NEW LEAD")
             print(f"{'='*80}")
             print(f"   Call SID: {call_sid}")
 
@@ -37,7 +37,7 @@ class LeadService:
             await self.db.commit()
             await self.db.refresh(lead)
 
-            print(f"✅ LEAD CREATED SUCCESSFULLY")
+            print("✅ LEAD CREATED SUCCESSFULLY")
             print(f"   Lead ID: {lead.id}")
             print(f"   Call SID: {call_sid}")
             print(f"   Created at: {lead.created_at}")
@@ -192,7 +192,7 @@ class LeadService:
         """Update lead with new information and robust error handling"""
         try:
             print(f"\n{'='*80}")
-            print(f"📝 UPDATING LEAD")
+            print("📝 UPDATING LEAD")
             print(f"{'='*80}")
             print(f"   Call SID: {call_sid}")
             print(f"   Data to update: {list(data.keys())}")
@@ -215,10 +215,10 @@ class LeadService:
                 await self.db.commit()
                 await self.db.refresh(lead)
 
-                print(f"✅ LEAD UPDATED SUCCESSFULLY")
+                print("✅ LEAD UPDATED SUCCESSFULLY")
                 print(f"   Lead ID: {lead.id}")
                 print(f"   Call SID: {call_sid}")
-                print(f"   Updated fields:")
+                print("   Updated fields:")
                 for field in updated_fields:
                     print(f"      - {field}")
                 print(f"{'='*80}\n")
@@ -254,7 +254,7 @@ class LeadService:
         """Save customer contact information"""
         try:
             print(f"\n{'='*80}")
-            print(f"💾 SAVING CUSTOMER INFO")
+            print("💾 SAVING CUSTOMER INFO")
             print(f"{'='*80}")
             print(f"   Call SID: {call_sid}")
 
@@ -297,7 +297,7 @@ class LeadService:
         """Save eligibility information and update eligibility status in real-time"""
         try:
             print(f"\n{'='*80}")
-            print(f"✅ SAVING ELIGIBILITY DATA")
+            print("✅ SAVING ELIGIBILITY DATA")
             print(f"{'='*80}")
             print(f"   Call SID: {call_sid}")
 
@@ -338,7 +338,7 @@ class LeadService:
                 await self.db.refresh(lead)
 
                 print(f"\n{'='*80}")
-                print(f"🎯 ELIGIBILITY STATUS CALCULATED")
+                print("🎯 ELIGIBILITY STATUS CALCULATED")
                 print(f"{'='*80}")
                 print(f"   Call SID: {call_sid}")
                 print(f"   Lead ID: {lead.id}")
@@ -362,7 +362,7 @@ class LeadService:
         """Save survey booking information"""
         try:
             print(f"\n{'='*80}")
-            print(f"📅 SAVING SURVEY INFO")
+            print("📅 SAVING SURVEY INFO")
             print(f"{'='*80}")
             print(f"   Call SID: {call_sid}")
 
@@ -413,7 +413,7 @@ class LeadService:
         """
         try:
             print(f"\n{'='*80}")
-            print(f"📞 UPDATING CALL STATUS")
+            print("📞 UPDATING CALL STATUS")
             print(f"{'='*80}")
             print(f"   Call SID: {call_sid}")
             print(f"   Status: {status}")
@@ -428,7 +428,7 @@ class LeadService:
             result = await self.update_lead(call_sid, data)
 
             if result:
-                print(f"✅ CALL STATUS UPDATED")
+                print("✅ CALL STATUS UPDATED")
                 print(f"   Lead ID: {result.id}")
                 print(f"   New status: {status}")
                 print(f"{'='*80}\n")
@@ -450,7 +450,7 @@ class LeadService:
         """Finalize lead with call outcome"""
         try:
             print(f"\n{'='*80}")
-            print(f"🏁 FINALIZING LEAD")
+            print("🏁 FINALIZING LEAD")
             print(f"{'='*80}")
             print(f"   Call SID: {call_sid}")
             print(f"   Outcome: {call_outcome}")
@@ -464,7 +464,7 @@ class LeadService:
             result = await self.update_lead(call_sid, data)
 
             if result:
-                print(f"✅ LEAD FINALIZED SUCCESSFULLY")
+                print("✅ LEAD FINALIZED SUCCESSFULLY")
                 print(f"   Lead ID: {result.id}")
                 print(f"   Call SID: {call_sid}")
                 print(f"   Final outcome: {call_outcome}")
@@ -472,5 +472,5 @@ class LeadService:
 
             return result
 
-        except Exception as e:
+        except Exception:
             print
